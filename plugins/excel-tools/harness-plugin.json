@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "id": "excel-tools",
+  "name": "Excel Tools",
+  "version": "0.1.0",
+  "api_version": 1,
+  "min_app_version": "1.0.0",
+  "description": "Excel 读取、写入、转换与排版（纯 Go，支持 .xlsx/.xlsm）",
+  "author": "MC5lan",
+  "license": "MIT",
+  "homepage": "https://github.com/zarakane1337-arch/WIN7Harness-Official-Plugins",
+  "tags": ["office", "excel", "mcp"],
+  "permissions": ["process.exec", "fs.read", "fs.write"],
+  "mcp": {
+    "command": ".\\excel-tools.exe",
+    "args": [],
+    "env": [],
+    "cwd": "."
+  },
+  "dependencies": [],
+  "runtime": []
+}

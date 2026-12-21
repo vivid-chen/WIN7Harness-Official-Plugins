@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "id": "json-tools",
+  "name": "JSON Tools",
+  "version": "0.1.0",
+  "api_version": 1,
+  "min_app_version": "1.0.0",
+  "description": "JSON 格式化、按路径取值与结构化对比",
+  "author": "MC5lan",
+  "license": "MIT",
+  "homepage": "https://github.com/zarakane1337-arch/WIN7Harness-Official-Plugins",
+  "tags": ["dev", "json", "mcp"],
+  "permissions": ["process.exec", "fs.read"],
+  "mcp": {
+    "command": ".\\json-tools.exe",
+    "args": [],
+    "env": [],
+    "cwd": "."
+  },
+  "dependencies": [],
+  "runtime": []
+}

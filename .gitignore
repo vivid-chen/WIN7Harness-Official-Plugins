@@ -1,0 +1,36 @@
+# 发布与构建产物
+/dist/
+*.exe
+*.syso
+*.dll
+*.so
+*.dylib
+
+# 插件源码构建产物（官方已发布包由 registry/plugins/ 跟踪，不在此列）
+plugins/*/*.zip
+plugins/*/plugin.sig.json
+plugins/*/*.exe
+/plugins/asr-vosk/vendor/
+/plugins/asr-vosk/out/
+
+# 示例插件构建输出（含本机生成的私钥/ZIP）
+/docs/examples/build/
+
+# 官方索引已发布插件包必须入库（registry/plugins/*.zip 由索引固定整包哈希）
+!registry/plugins/*.zip
+
+# 密钥与签名私钥：绝不入库
+/keys/
+*.key
+
+# 运行时/本地数据（绝不提交）
+/plugin-data/
+/registry-data/
+/submission-report.json
+temp/
+output/
+__pycache__/
+*.bak
+
+# 本地缓存
+/.gocache/

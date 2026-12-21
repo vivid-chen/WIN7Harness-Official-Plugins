@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "id": "log-analyzer",
+  "name": "Log Analyzer",
+  "version": "0.1.0",
+  "api_version": 1,
+  "min_app_version": "1.0.0",
+  "description": "日志聚合摘要（级别/错误 Top/时间范围）与正则检索",
+  "author": "MC5lan",
+  "license": "MIT",
+  "homepage": "https://github.com/zarakane1337-arch/WIN7Harness-Official-Plugins",
+  "tags": ["dev", "log", "mcp"],
+  "permissions": ["process.exec", "fs.read"],
+  "mcp": {
+    "command": ".\\log-analyzer.exe",
+    "args": [],
+    "env": [],
+    "cwd": "."
+  },
+  "dependencies": [],
+  "runtime": []
+}

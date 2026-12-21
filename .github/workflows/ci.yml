@@ -1,0 +1,43 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  GO_VERSION: "1.20.14"
+  CGO_ENABLED: "0"
+
+jobs:
+  verify:
+    name: verify
+    # 插件包与客户端路径均以 Windows/Win7 为目标；与主仓库 test job 一样在 windows-2022 上跑全量测试。
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: ${{ env.GO_VERSION }}
+          cache: true
+      - name: go vet
+        run: go vet ./...
+      - name: go test
+        run: go test ./... -count=1
+      - name: 官方插件索引校验
+        run: go run ./cmd/plugincheck -index registry/index.json -packages registry/plugins -keys registry/trust/index.keys -offline
+      - name: 插件提交校验
+        run: go run ./cmd/submissioncheck -submissions registry/submissions -index registry/index.json -keys registry/trust/index.keys -json submission-report.json
+      - name: 插件示例索引校验
+        run: go run ./cmd/plugincheck -index docs/examples/index.json -packages docs/examples -keys docs/examples/keys/index.keys -offline
+      - name: 上传插件提交报告
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: submission-report
+          path: submission-report.json
+          if-no-files-found: ignore

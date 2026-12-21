@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "id": "template",
+  "name": "Template Plugin",
+  "version": "0.1.0",
+  "api_version": 1,
+  "min_app_version": "1.0.0",
+  "description": "最小 MCP 插件模板（复制后改名）",
+  "author": "your-name",
+  "license": "MIT",
+  "homepage": "https://github.com/MC5lan/WIN7Harness",
+  "tags": ["template", "mcp"],
+  "permissions": ["process.exec"],
+  "mcp": {
+    "command": ".\\template.exe",
+    "args": [],
+    "env": [],
+    "cwd": "."
+  },
+  "dependencies": [],
+  "runtime": []
+}

@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "id": "text-encode",
+  "name": "Text Encode",
+  "version": "0.1.0",
+  "api_version": 1,
+  "min_app_version": "1.0.0",
+  "description": "文本编码检测与转换（UTF-8 / GBK / GB18030 / UTF-16），可统一换行与 BOM",
+  "author": "MC5lan",
+  "license": "MIT",
+  "homepage": "https://github.com/zarakane1337-arch/WIN7Harness-Official-Plugins",
+  "tags": ["text", "encoding", "mcp"],
+  "permissions": ["process.exec", "fs.read", "fs.write"],
+  "mcp": {
+    "command": ".\\text-encode.exe",
+    "args": [],
+    "env": [],
+    "cwd": "."
+  },
+  "dependencies": [],
+  "runtime": []
+}

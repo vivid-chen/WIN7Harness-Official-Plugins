@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "id": "asr-cloud",
+  "name": "云端语音转写",
+  "version": "0.1.0",
+  "api_version": 1,
+  "min_app_version": "1.0.0",
+  "description": "调用 OpenAI 兼容的 /audio/transcriptions 接口，把录音转成中文文字",
+  "author": "MC5lan",
+  "license": "MIT",
+  "homepage": "https://github.com/MC5lan/WIN7Harness",
+  "tags": ["speech", "asr", "mcp"],
+  "permissions": ["process.exec", "fs.read", "net.http"],
+  "mcp": {
+    "command": ".\\asr-cloud.exe",
+    "args": [],
+    "env": [],
+    "cwd": "."
+  },
+  "dependencies": [],
+  "runtime": [],
+  "provides": ["audio.transcribe"],
+  "settings": [
+    {
+      "key": "base_url",
+      "label": "服务地址",
+      "type": "string",
+      "default": "https://api.siliconflow.cn/v1",
+      "help": "OpenAI 兼容端点；会自动补 /audio/transcriptions"
+    },
+    {
+      "key": "api_key",
+      "label": "API Key",
+      "type": "secret",
+      "required": true,
+      "help": "只保存在本机加密配置里，不会写进日志"
+    },
+    {
+      "key": "model",
+      "label": "模型",
+      "type": "string",
+      "default": "FunAudioLLM/SenseVoiceSmall"
+    }
+  ]
+}

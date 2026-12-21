@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "id": "pdf-tools",
+  "name": "PDF Tools",
+  "version": "0.2.0",
+  "api_version": 1,
+  "min_app_version": "1.0.0",
+  "description": "合并 / 拆分 / 压缩 / 读取 PDF（纯 Go，无外部运行时）",
+  "author": "MC5lan",
+  "license": "MIT",
+  "homepage": "https://github.com/zarakane1337-arch/WIN7Harness-Official-Plugins",
+  "tags": ["office", "pdf", "mcp"],
+  "permissions": ["process.exec", "fs.read", "fs.write"],
+  "mcp": {
+    "command": ".\\pdf-tools.exe",
+    "args": [],
+    "env": [],
+    "cwd": "."
+  },
+  "dependencies": [],
+  "runtime": []
+}

@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "id": "csv-tools",
+  "name": "CSV Tools",
+  "version": "0.1.0",
+  "api_version": 1,
+  "min_app_version": "1.0.0",
+  "description": "CSV 统计、JSON/TSV 转换与清洗（支持 GBK）",
+  "author": "MC5lan",
+  "license": "MIT",
+  "homepage": "https://github.com/zarakane1337-arch/WIN7Harness-Official-Plugins",
+  "tags": ["data", "csv", "mcp"],
+  "permissions": ["process.exec", "fs.read", "fs.write"],
+  "mcp": {
+    "command": ".\\csv-tools.exe",
+    "args": [],
+    "env": [],
+    "cwd": "."
+  },
+  "dependencies": [],
+  "runtime": []
+}

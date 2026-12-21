@@ -1,0 +1,226 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-21T11:09:19Z",
+  "plugins": [
+    {
+      "id": "csv-tools",
+      "name": "CSV Tools",
+      "summary": "CSV 统计、JSON/TSV 转换与清洗（支持 GBK）",
+      "author": "MC5lan",
+      "homepage": "https://github.com/zarakane1337-arch/WIN7Harness-Official-Plugins",
+      "tags": [
+        "data",
+        "csv",
+        "mcp"
+      ],
+      "versions": [
+        {
+          "version": "0.1.0",
+          "min_app_version": "1.0.0",
+          "download": "https://raw.githubusercontent.com/zarakane1337-arch/WIN7Harness-Official-Plugins/main/registry/plugins/csv-tools-0.1.0.zip",
+          "sha256": "ea3a5e8eea0629abef504accf71f44879fd50d441974c3a7f1015f0f65726007",
+          "size": 958769,
+          "permissions": [
+            "process.exec",
+            "fs.read",
+            "fs.write"
+          ],
+          "author_pubkey": "G+TBGtB1eMY9E4S1MQzrj1w317jIXdVRDQvvYHYWQCE=",
+          "published_at": "2026-12-21T11:09:10Z"
+        }
+      ]
+    },
+    {
+      "id": "example-echo",
+      "name": "Example Echo",
+      "summary": "Minimal read-only MCP echo example",
+      "author": "WIN7Harness examples",
+      "homepage": "https://github.com/zarakane1337-arch/WIN7Harness-Official-Plugins",
+      "tags": [
+        "example",
+        "mcp"
+      ],
+      "versions": [
+        {
+          "version": "1.0.0",
+          "min_app_version": "1.0.0",
+          "download": "https://raw.githubusercontent.com/zarakane1337-arch/WIN7Harness-Official-Plugins/main/registry/plugins/example-echo-1.0.0.zip",
+          "sha256": "dba91b8c88955c7b465ce5ba6817df4ce12bf7ce71f9b8dd704d5d84904175eb",
+          "size": 1506631,
+          "permissions": [
+            "process.exec"
+          ],
+          "author_pubkey": "K28bdSsKocYb34ERQbu+SBHaDWydLaDtwRjZpIyrd60=",
+          "published_at": "2026-12-21T11:04:35Z",
+          "yanked": true
+        }
+      ]
+    },
+    {
+      "id": "hash-verify",
+      "name": "Hash Verify",
+      "summary": "SHA256 清单生成与校验，内网分发文件防篡改",
+      "author": "MC5lan",
+      "homepage": "https://github.com/zarakane1337-arch/WIN7Harness-Official-Plugins",
+      "tags": [
+        "security",
+        "hash",
+        "mcp"
+      ],
+      "versions": [
+        {
+          "version": "0.1.0",
+          "min_app_version": "1.0.0",
+          "download": "https://raw.githubusercontent.com/zarakane1337-arch/WIN7Harness-Official-Plugins/main/registry/plugins/hash-verify-0.1.0.zip",
+          "sha256": "8fdcab0935eda2db547e481b16acd4f1eb0076815eded003ffd0398fff88f9ee",
+          "size": 855459,
+          "permissions": [
+            "process.exec",
+            "fs.read",
+            "fs.write"
+          ],
+          "author_pubkey": "G+TBGtB1eMY9E4S1MQzrj1w317jIXdVRDQvvYHYWQCE=",
+          "published_at": "2026-12-21T11:09:12Z"
+        }
+      ]
+    },
+    {
+      "id": "image-tools",
+      "name": "Image Tools",
+      "summary": "图片信息、格式转换、缩放、压缩与批量处理（纯 Go）",
+      "author": "MC5lan",
+      "homepage": "https://github.com/zarakane1337-arch/WIN7Harness-Official-Plugins",
+      "tags": [
+        "office",
+        "image",
+        "mcp"
+      ],
+      "versions": [
+        {
+          "version": "0.1.0",
+          "min_app_version": "1.0.0",
+          "download": "https://raw.githubusercontent.com/zarakane1337-arch/WIN7Harness-Official-Plugins/main/registry/plugins/image-tools-0.1.0.zip",
+          "sha256": "368893fb442f9524aa10775439dd485b1a040c67ecb0d69e30a8a9d525d9b01e",
+          "size": 1064136,
+          "permissions": [
+            "process.exec",
+            "fs.read",
+            "fs.write"
+          ],
+          "author_pubkey": "G+TBGtB1eMY9E4S1MQzrj1w317jIXdVRDQvvYHYWQCE=",
+          "published_at": "2026-12-21T11:09:13Z"
+        }
+      ]
+    },
+    {
+      "id": "json-tools",
+      "name": "JSON Tools",
+      "summary": "JSON 格式化、按路径取值与结构化对比",
+      "author": "MC5lan",
+      "homepage": "https://github.com/zarakane1337-arch/WIN7Harness-Official-Plugins",
+      "tags": [
+        "dev",
+        "json",
+        "mcp"
+      ],
+      "versions": [
+        {
+          "version": "0.1.0",
+          "min_app_version": "1.0.0",
+          "download": "https://raw.githubusercontent.com/zarakane1337-arch/WIN7Harness-Official-Plugins/main/registry/plugins/json-tools-0.1.0.zip",
+          "sha256": "6bc1c90e5c90836272bcf79b9743f347d706893286e3469b506d0c4c5806a612",
+          "size": 836107,
+          "permissions": [
+            "process.exec",
+            "fs.read"
+          ],
+          "author_pubkey": "G+TBGtB1eMY9E4S1MQzrj1w317jIXdVRDQvvYHYWQCE=",
+          "published_at": "2026-12-21T11:09:14Z"
+        }
+      ]
+    },
+    {
+      "id": "log-analyzer",
+      "name": "Log Analyzer",
+      "summary": "日志聚合摘要（级别/错误 Top/时间范围）与正则检索",
+      "author": "MC5lan",
+      "homepage": "https://github.com/zarakane1337-arch/WIN7Harness-Official-Plugins",
+      "tags": [
+        "dev",
+        "log",
+        "mcp"
+      ],
+      "versions": [
+        {
+          "version": "0.1.0",
+          "min_app_version": "1.0.0",
+          "download": "https://raw.githubusercontent.com/zarakane1337-arch/WIN7Harness-Official-Plugins/main/registry/plugins/log-analyzer-0.1.0.zip",
+          "sha256": "ff968e9f5cc0176001fb2a4fd3f84833dc29544dfa6cccf44a0c8084efd54fe6",
+          "size": 921202,
+          "permissions": [
+            "process.exec",
+            "fs.read"
+          ],
+          "author_pubkey": "G+TBGtB1eMY9E4S1MQzrj1w317jIXdVRDQvvYHYWQCE=",
+          "published_at": "2026-12-21T11:09:16Z"
+        }
+      ]
+    },
+    {
+      "id": "pdf-tools",
+      "name": "PDF Tools",
+      "summary": "合并 / 拆分 / 压缩 / 读取 PDF（纯 Go，无外部运行时）",
+      "author": "MC5lan",
+      "homepage": "https://github.com/zarakane1337-arch/WIN7Harness-Official-Plugins",
+      "tags": [
+        "office",
+        "pdf",
+        "mcp"
+      ],
+      "versions": [
+        {
+          "version": "0.2.0",
+          "min_app_version": "1.0.0",
+          "download": "https://raw.githubusercontent.com/zarakane1337-arch/WIN7Harness-Official-Plugins/main/registry/plugins/pdf-tools-0.2.0.zip",
+          "sha256": "efb68799d49d8548eadda3fa89d433d43490a7f0218af5d365b00a74e2ca8cc5",
+          "size": 3659299,
+          "permissions": [
+            "process.exec",
+            "fs.read",
+            "fs.write"
+          ],
+          "author_pubkey": "G+TBGtB1eMY9E4S1MQzrj1w317jIXdVRDQvvYHYWQCE=",
+          "published_at": "2026-12-21T11:09:17Z"
+        }
+      ]
+    },
+    {
+      "id": "text-encode",
+      "name": "Text Encode",
+      "summary": "文本编码检测与转换（UTF-8 / GBK / GB18030 / UTF-16），可统一换行与 BOM",
+      "author": "MC5lan",
+      "homepage": "https://github.com/zarakane1337-arch/WIN7Harness-Official-Plugins",
+      "tags": [
+        "text",
+        "encoding",
+        "mcp"
+      ],
+      "versions": [
+        {
+          "version": "0.1.0",
+          "min_app_version": "1.0.0",
+          "download": "https://raw.githubusercontent.com/zarakane1337-arch/WIN7Harness-Official-Plugins/main/registry/plugins/text-encode-0.1.0.zip",
+          "sha256": "c5da519c3a4fa212888633d1c31890bc2697d326177d7e45b207d2ec1893187b",
+          "size": 938412,
+          "permissions": [
+            "process.exec",
+            "fs.read",
+            "fs.write"
+          ],
+          "author_pubkey": "G+TBGtB1eMY9E4S1MQzrj1w317jIXdVRDQvvYHYWQCE=",
+          "published_at": "2026-12-21T11:09:19Z"
+        }
+      ]
+    }
+  ]
+}

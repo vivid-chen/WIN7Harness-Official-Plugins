@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "id": "hash-verify",
+  "name": "Hash Verify",
+  "version": "0.1.0",
+  "api_version": 1,
+  "min_app_version": "1.0.0",
+  "description": "SHA256 清单生成与校验，内网分发文件防篡改",
+  "author": "MC5lan",
+  "license": "MIT",
+  "homepage": "https://github.com/zarakane1337-arch/WIN7Harness-Official-Plugins",
+  "tags": ["security", "hash", "mcp"],
+  "permissions": ["process.exec", "fs.read", "fs.write"],
+  "mcp": {
+    "command": ".\\hash-verify.exe",
+    "args": [],
+    "env": [],
+    "cwd": "."
+  },
+  "dependencies": [],
+  "runtime": []
+}

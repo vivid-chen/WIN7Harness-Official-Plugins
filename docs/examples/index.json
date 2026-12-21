@@ -1,0 +1,32 @@
+{
+  "generated_at": "2026-12-10T00:00:00Z",
+  "plugins": [
+    {
+      "author": "WIN7Harness examples",
+      "homepage": "https://github.com/MC5lan/WIN7Harness",
+      "id": "example-echo",
+      "name": "Example Echo",
+      "summary": "Minimal read-only MCP echo example",
+      "tags": [
+        "example",
+        "mcp"
+      ],
+      "versions": [
+        {
+          "author_pubkey": "6oVefS0KKQsxneHYt21ikANS1atU6jfKuhwussh5UNA=",
+          "dependencies": [],
+          "download": "https://example.com/plugins/example-echo-1.0.0.zip",
+          "min_app_version": "3.7.0",
+          "permissions": [
+            "process.exec"
+          ],
+          "published_at": "2026-12-10T00:00:00Z",
+          "sha256": "97d2837fd290c838822fea90117b3402d8a24f4175707cc6d7703845988327f3",
+          "size": 770481,
+          "version": "1.0.0"
+        }
+      ]
+    }
+  ],
+  "schema_version": 1
+}

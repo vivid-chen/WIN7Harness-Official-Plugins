@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "id": "asr-vosk",
+  "name": "本地语音转写（Vosk）",
+  "version": "0.1.0",
+  "api_version": 1,
+  "min_app_version": "1.0.0",
+  "description": "离线中文语音转写：内置 Vosk 小模型，断网也能把录音转成文字",
+  "author": "MC5lan",
+  "license": "MIT",
+  "homepage": "https://github.com/MC5lan/WIN7Harness",
+  "tags": ["speech", "asr", "offline", "mcp"],
+  "permissions": ["process.exec", "fs.read"],
+  "mcp": {
+    "command": ".\\asr-vosk.exe",
+    "args": [],
+    "env": [],
+    "cwd": "."
+  },
+  "dependencies": [],
+  "runtime": [],
+  "provides": ["audio.transcribe"],
+  "settings": [
+    {
+      "key": "model_dir",
+      "label": "模型目录（可选）",
+      "type": "path",
+      "help": "留空使用随插件分发的 model 目录；也可以指向更大的 Vosk 中文模型"
+    }
+  ]
+}

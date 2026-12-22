@@ -1,7 +1,63 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-21T13:56:37Z",
+  "generated_at": "2026-12-22T15:46:01Z",
   "plugins": [
+    {
+      "id": "asr-cloud",
+      "name": "云端语音转写",
+      "summary": "调用 OpenAI 兼容的 /audio/transcriptions 接口，把录音转成中文文字",
+      "author": "MC5lan",
+      "homepage": "https://github.com/zarakane1337-arch/WIN7Harness-Official-Plugins",
+      "tags": [
+        "speech",
+        "asr",
+        "mcp"
+      ],
+      "versions": [
+        {
+          "version": "0.1.0",
+          "min_app_version": "1.0.0",
+          "download": "https://raw.githubusercontent.com/zarakane1337-arch/WIN7Harness-Official-Plugins/main/registry/plugins/asr-cloud-0.1.0.zip",
+          "sha256": "f286ecaaca8f1718d67f0835f79442c0bb35b0666aabbc495932f43270d53fd7",
+          "size": 2159733,
+          "permissions": [
+            "process.exec",
+            "fs.read",
+            "net.http"
+          ],
+          "author_pubkey": "G+TBGtB1eMY9E4S1MQzrj1w317jIXdVRDQvvYHYWQCE=",
+          "published_at": "2026-12-22T15:45:59Z"
+        }
+      ]
+    },
+    {
+      "id": "asr-vosk",
+      "name": "本地语音转写（Vosk）",
+      "summary": "离线中文语音转写：内置 Vosk 小模型，断网也能把录音转成文字",
+      "author": "MC5lan",
+      "homepage": "https://github.com/zarakane1337-arch/WIN7Harness-Official-Plugins",
+      "tags": [
+        "speech",
+        "asr",
+        "offline",
+        "mcp"
+      ],
+      "versions": [
+        {
+          "version": "0.1.0",
+          "min_app_version": "1.0.0",
+          "download": "https://raw.githubusercontent.com/zarakane1337-arch/WIN7Harness-Official-Plugins/main/registry/plugins/asr-vosk-0.1.0.zip",
+          "sha256": "c6756d7a85a304fb710011fa506c153855b09c0d9360e461665d3db8f6a5c6e1",
+          "size": 53300648,
+          "permissions": [
+            "process.exec",
+            "fs.read"
+          ],
+          "author_pubkey": "G+TBGtB1eMY9E4S1MQzrj1w317jIXdVRDQvvYHYWQCE=",
+          "published_at": "2026-12-22T15:46:01Z"
+        }
+      ]
+    },
     {
       "id": "csv-tools",
       "name": "CSV Tools",

@@ -25,7 +25,9 @@ try {
     Copy-Item 'harness-plugin.json' $out -Force
 
     $zip = Join-Path $out 'asr-vosk-0.1.0.zip'
-    $pack = @('harness-plugin.json', 'asr-vosk.exe') + @(Get-ChildItem $out -Filter *.dll | ForEach-Object { $_.Name }) + @('model')
+    $pack = @('harness-plugin.json', 'asr-vosk.exe')
+    if (Test-Path 'plugin.sig.json') { Copy-Item 'plugin.sig.json' (Join-Path $out 'plugin.sig.json') -Force; $pack += 'plugin.sig.json' }
+    $pack += @(Get-ChildItem $out -Filter *.dll | ForEach-Object { $_.Name }) + @('model')
     Compress-Archive -Path ($pack | ForEach-Object { Join-Path $out $_ }) -DestinationPath $zip -Force
     Write-Host "built $zip"
 } finally {

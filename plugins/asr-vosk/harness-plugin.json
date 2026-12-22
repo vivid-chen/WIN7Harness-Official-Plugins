@@ -8,7 +8,7 @@
   "description": "离线中文语音转写：内置 Vosk 小模型，断网也能把录音转成文字",
   "author": "MC5lan",
   "license": "MIT",
-  "homepage": "https://github.com/MC5lan/WIN7Harness",
+  "homepage": "https://github.com/zarakane1337-arch/WIN7Harness-Official-Plugins",
   "tags": ["speech", "asr", "offline", "mcp"],
   "permissions": ["process.exec", "fs.read"],
   "mcp": {

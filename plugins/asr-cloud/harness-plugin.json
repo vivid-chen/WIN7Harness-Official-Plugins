@@ -8,7 +8,7 @@
   "description": "调用 OpenAI 兼容的 /audio/transcriptions 接口，把录音转成中文文字",
   "author": "MC5lan",
   "license": "MIT",
-  "homepage": "https://github.com/MC5lan/WIN7Harness",
+  "homepage": "https://github.com/zarakane1337-arch/WIN7Harness-Official-Plugins",
   "tags": ["speech", "asr", "mcp"],
   "permissions": ["process.exec", "fs.read", "net.http"],
   "mcp": {

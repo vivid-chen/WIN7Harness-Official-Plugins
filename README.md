@@ -100,7 +100,61 @@ https://raw.githubusercontent.com/zarakane1337-arch/WIN7Harness-Official-Plugins
 
 6. **提 PR**：提交 `registry/` 下的索引、签名、ZIP（以及必要时的 `plugins/` 源码）与审核清单要求的证据；合并后确认 raw 地址可访问。
 
-外部贡献者可通过 `registry/submissions/<id>/<version>/` 提交插件包，由维护者用 `submissioncheck` 与人工审核后合入索引。第三方插件也可在自己的 HTTPS 地址托管 ZIP，再以 PR 方式把条目合入索引。
+外部贡献者的提交流程见下方「[非官方作者发布插件流程](#非官方作者发布插件流程)」。
+
+## 非官方作者发布插件流程
+
+非官方（社区/第三方）作者可通过「提交目录 PR」或「自托管 ZIP + 索引条目 PR」把插件上架到官方市场。插件包必须由作者本人用 Ed25519 私钥签名（`plugin.sig.json` 位于 ZIP 根目录），最终索引仍由维护者用官方索引私钥签名。
+
+### 1. 准备插件包
+
+1. 按 [插件开发指南](docs/plugin-development.md) 与 [插件规范](docs/plugin-spec.md) 实现 MCP stdio 服务，可从 `plugins/_template/` 复制目录结构（独立 Go module，不要并入根目录 `go.mod`）。`id` 只用小写字母、数字、`_`、`-`；`version` 用 SemVer；如实声明 `permissions`、`dependencies`、`runtime`，并标明 `license`。
+2. 生成自己的作者密钥对，私钥只保存在本机（`keys/` 已被 `.gitignore` 忽略；绝不可提交，也不要贴到 Issue、PR、聊天或日志）：
+
+   ```powershell
+   go run ./cmd/pluginsign -gen -prefix author
+   # 输出 author.key（私钥，勿提交）与 author.pub（公钥）
+   ```
+
+3. 用作者私钥签清单，并打包 ZIP（根目录包含 `harness-plugin.json`、`plugin.sig.json`、可执行文件等；ZIP 内恰好一个清单，不含符号链接、`..` 路径或私钥）：
+
+   ```powershell
+   go run ./cmd/pluginsign -kind plugin `
+     -key author.key -in harness-plugin.json -out plugin.sig.json
+
+   Compress-Archive -Path harness-plugin.json,plugin.sig.json,server.exe `
+     -DestinationPath my-plugin-1.0.0.zip -Force
+   ```
+
+   可参考 `plugins/_template/build.ps1` 与 `docs/plugin-development.md` §6。至少实测 amd64/386 其中一个架构并说明 Win7 SP1 兼容情况。
+
+### 2. 提交前自检
+
+把 ZIP 放到 `registry/submissions/<id>/<version>/<id>-<version>.zip` 后运行：
+
+```powershell
+go run ./cmd/submissioncheck `
+  -submissions registry\submissions -index registry\index.json `
+  -keys registry\trust\index.keys
+```
+
+工具只读检查：ZIP 条目安全（路径穿越、符号链接、重复条目、数量/大小/压缩比限额）、清单严格解析与权限白名单、作者签名验签并输出公钥指纹、目录与清单 ID/版本一致、跨目录重复提交，以及与已上架索引比对（同版本不得重复上架；同 ID 更换发布者公钥会被拒绝）。`-json submission-report.json` 可输出机器可读报告。
+
+### 3. 上架方式一：提交目录 PR（推荐）
+
+1. Fork 仓库并新建分支，提交 `registry/submissions/<id>/<version>/<id>-<version>.zip`（目录内恰好一个 ZIP；只提交插件包，不要带入 `keys/`、私钥或构建临时文件；目录约定见 [registry/submissions/README.md](registry/submissions/README.md)）。不要修改 `registry/index.json`、`registry/trust/` 或官方签名文件。
+2. 提 PR，描述附：变更说明、权限说明（每项权限对应真实行为）、测试方式、许可证、Win7 测试结果（版本/架构/生命周期步骤）。
+3. CI 自动运行 `submissioncheck` 并上传 `submission-report.json` 工件；维护者按 [插件上架审核清单](docs/plugin-review-checklist.md) 在插件市场控制台审核。
+4. 审核通过后由维护者合并 PR、把插件包归档到 GitHub Release，并用官方索引私钥重建并签名 `registry/index.json` / `registry/index.sig.json`（`key_id=official`）。合并前插件不会出现在市场；客户端只缓存**已验签**索引。
+5. 发布新版本时重复以上步骤：同一 `id` 递增 `version`，提交到 `registry/submissions/<id>/<新版本>/`，并保持使用同一作者密钥（换钥会导致升级被拒绝，需维护者显式确认）。拒绝或要求修改时维护者在 PR 留下评论；yank/下架与发布者变更由维护者记录到审计日志。
+
+### 4. 上架方式二：自托管 ZIP + 索引条目 PR
+
+第三方插件也可把 ZIP 托管在自己的可公开访问 HTTPS 地址（记录 SHA256 与 size），以 PR 方式向 `registry/index.json` 提交条目，填写与清单一致的 `author_pubkey`、`download`、`sha256`、`size`、`permissions`、`dependencies`、`min_app_version`。维护者审核并用 `registryadmin add` 重签索引后生效。
+
+需要私有分发时，作者可按 [registry/README.md](registry/README.md) 与 `cmd/pluginsign -kind index` 自建索引并自行签名，客户端通过 `plugin_index_url` / `plugin_index_keys` 配置信任该索引。
+
+> 说明：索引签名只证明索引内容由官方私钥签发，不证明插件代码安全；插件以当前用户权限运行，`permissions` 仅用于告知，不是沙箱。CI 会执行 `go vet`、`go test`、`plugincheck` 与 `submissioncheck`。
 
 ## 密钥管理
 
